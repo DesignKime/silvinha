@@ -260,8 +260,28 @@ dialog::backdrop{background:#02130fcc;backdrop-filter:blur(8px)}
 </style>
 <style id="ownerStyle">#view-friends .friend-card{flex-basis:min(173px,calc(50% - 11px))}
 @media(max-width:600px){#view-friends .friend-card{flex-basis:min(148px,calc(50% - 7.5px))}}
+#view-friends #newFriend{appearance:none;display:grid;place-items:center;padding:0;cursor:pointer;color:#f6dfa6}
+#newFriend::before{content:"";position:absolute;inset:5px;border:1px solid #f4dda9a8;border-radius:8px;pointer-events:none}
+#newFriend svg{width:37%;height:auto;filter:drop-shadow(0 1px 9px #f4cf7744);transition:transform .2s}
+#newFriend:hover svg,#newFriend:focus-visible svg{transform:scale(1.09)}
 #view-friends .friend-card .friend-target{position:absolute;inset:0;display:block;text-decoration:none;color:inherit}
 #view-friends .friend-target:focus-visible{outline-offset:-4px}
+#view-friends .remove-one{position:absolute;right:9px;top:9px;z-index:5;display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #e6ca8b;color:#ffe7b0;background:#092d26ec;box-shadow:0 2px 6px #0005;font:22px/1 system-ui}
+#view-friends .remove-one:hover,#view-friends .remove-one:focus-visible{background:#713329;color:white}
+#removeDialog{width:min(380px,90vw);text-align:center;padding:24px;overflow-wrap:anywhere}
+#removeDialog h2{color:#f8dfaa;font:28px Georgia;margin:0}
+#removeDialog button{border:1px solid #d5bd85;border-radius:24px;color:#ffe8b6;background:#174535;padding:10px 18px;margin:5px}
+#removeDialog #removeFriend{background:#f1d59c;color:#123629}
+#friendStatus{color:#ffeac0;font:14px/1.5 system-ui;text-align:center;position:relative}
+#friendEditor button{border:1px solid #d8be82;border-radius:22px;padding:11px 16px;margin:4px;color:#ffe8b6;background:#174535;cursor:pointer;font:600 14px system-ui}
+#friendEditor #confirmFriend{background:linear-gradient(120deg,#ffedc3,#d6b673);color:#10372b}
+#friendEditor p{font:14px/1.5 system-ui;color:#ecdfbf;margin:9px auto 0}
+#friendEditor{width:min(420px,90vw);padding:24px;text-align:left}
+#friendEditor::backdrop{background:#031c16bb}
+#friendEditor h2{font:30px Georgia;color:#f8dfaa;margin:0 0 16px}
+#friendEditor label{display:block;color:#ffedc3;font:15px system-ui;margin:13px 0}
+#friendEditor input{display:block;width:100%;margin-top:5px;border:1px solid #a48e60;color:#fff9de;background:#08241c;border-radius:9px;padding:10px;font:15px system-ui;box-sizing:border-box}
+#friendEditor #friendError{color:#ffcbab;margin-bottom:12px}#friendEditor input{user-select:text}#friendEditor input::selection{background:#527d66}
 </style><style>.workspace{border:1px solid #d5bc83;box-shadow:0 24px 74px #001c1890,0 0 0 5px #e4ce9b10}
 .workspace .sidebar{background:radial-gradient(ellipse at 10% 0%,#38765f 0,transparent 55%),linear-gradient(155deg,#103e33,#052a22);border-right:1px solid #c0a76e}
 .workspace .main{background:radial-gradient(ellipse at top right,#fffef9,#f7f4e9)}
@@ -465,7 +485,24 @@ dialog::backdrop{background:#02130fcc;backdrop-filter:blur(8px)}
         </section>
         <section class="view" id="view-friends" hidden aria-label="Amigos">
   <header class="friends-heading"><h2 class="section-title">Amigos</h2><span class="friends-count" id="friendsCount">0 amigos</span></header>
-  <div class="friends-gallery" id="friendsGallery"><div class="friends-ornaments" aria-hidden="true"><i class="friend-gold-line"></i><i class="friend-gold-line"></i><i class="friend-gold-line"></i><span class="friend-spark" style="--x:89%;--y:52%;--size:16px;--dur:3.98s;--delay:-1.41s">✦</span><span class="friend-spark" style="--x:51%;--y:24%;--size:13px;--dur:3.04s;--delay:-2.37s">✦</span><span class="friend-spark" style="--x:35%;--y:51%;--size:14px;--dur:2.77s;--delay:-0.84s">✦</span><span class="friend-spark" style="--x:21%;--y:70%;--size:10px;--dur:2.68s;--delay:-0.20s">✦</span><span class="friend-spark" style="--x:15%;--y:93%;--size:14px;--dur:1.97s;--delay:-2.77s">✦</span><span class="friend-spark" style="--x:56%;--y:94%;--size:13px;--dur:2.62s;--delay:-1.33s">✦</span><span class="friend-spark" style="--x:34%;--y:6%;--size:11px;--dur:2.08s;--delay:-1.96s">✦</span><span class="friend-spark" style="--x:24%;--y:76%;--size:14px;--dur:2.70s;--delay:-1.57s">✦</span><span class="friend-spark" style="--x:49%;--y:71%;--size:11px;--dur:2.06s;--delay:-3.36s">✦</span><span class="friend-spark" style="--x:25%;--y:90%;--size:13px;--dur:2.42s;--delay:-2.80s">✦</span><span class="friend-spark" style="--x:8%;--y:22%;--size:16px;--dur:2.70s;--delay:-3.07s">✦</span><span class="friend-spark" style="--x:75%;--y:48%;--size:9px;--dur:2.48s;--delay:-0.73s">✦</span><span class="friend-spark" style="--x:18%;--y:82%;--size:10px;--dur:3.46s;--delay:-2.62s">✦</span><span class="friend-spark" style="--x:63%;--y:79%;--size:10px;--dur:3.79s;--delay:-2.77s">✦</span><span class="friend-spark" style="--x:60%;--y:48%;--size:16px;--dur:2.63s;--delay:-0.82s">✦</span><span class="friend-spark" style="--x:74%;--y:13%;--size:12px;--dur:2.55s;--delay:-0.51s">✦</span><span class="friend-spark" style="--x:91%;--y:54%;--size:9px;--dur:2.66s;--delay:-1.10s">✦</span><span class="friend-spark" style="--x:96%;--y:53%;--size:11px;--dur:2.29s;--delay:-2.59s">✦</span><span class="friend-spark" style="--x:3%;--y:15%;--size:9px;--dur:2.74s;--delay:-3.05s">✦</span><span class="friend-spark" style="--x:69%;--y:37%;--size:9px;--dur:3.30s;--delay:-2.00s">✦</span><span class="friend-spark" style="--x:30%;--y:85%;--size:15px;--dur:3.09s;--delay:-2.11s">✦</span><span class="friend-spark" style="--x:84%;--y:38%;--size:15px;--dur:2.17s;--delay:-1.02s">✦</span><span class="friend-spark" style="--x:60%;--y:32%;--size:16px;--dur:3.06s;--delay:-0.92s">✦</span><span class="friend-spark" style="--x:15%;--y:49%;--size:16px;--dur:3.97s;--delay:-2.59s">✦</span><span class="friend-spark" style="--x:81%;--y:22%;--size:13px;--dur:1.91s;--delay:-1.32s">✦</span><span class="friend-spark" style="--x:29%;--y:31%;--size:12px;--dur:2.08s;--delay:-2.83s">✦</span><span class="friend-spark" style="--x:73%;--y:22%;--size:13px;--dur:3.81s;--delay:-0.79s">✦</span><span class="friend-spark" style="--x:7%;--y:11%;--size:13px;--dur:3.57s;--delay:-3.99s">✦</span><span class="friend-floating-heart" style="--x:8%;--y:17%;--size:28px;--delay:-0s"></span><span class="friend-floating-heart" style="--x:88%;--y:12%;--size:25px;--delay:-1.4s"></span><span class="friend-floating-heart" style="--x:17%;--y:70%;--size:25px;--delay:-2.1s"></span><span class="friend-floating-heart" style="--x:77%;--y:63%;--size:29px;--delay:-0.7s"></span><span class="friend-floating-heart" style="--x:49%;--y:88%;--size:26px;--delay:-2.9s"></span><span class="friend-floating-heart" style="--x:92%;--y:83%;--size:21px;--delay:-3.8s"></span></div><div class="friends-grid" id="friendsTrack"></div><div class="empty" id="friendsEmpty" hidden>Ainda sem amigos adicionados.</div></div>
+<dialog id="friendEditor" aria-labelledby="friendTitle">
+<div id="addForm" role="group" aria-labelledby="friendTitle">
+<h2 id="friendTitle">Adicionar amigo</h2>
+<label>Nome a mostrar (opcional)<input id="displayFriend" maxlength="80" placeholder="Nome do amigo"></label>
+<label>Nome de registo, ID ou link do xat.me<input id="profileFriend" required placeholder="Ex. https://xat.me/SOLO1212" autocomplete="off"></label>
+<label>Fotografia ou GIF (opcional)<input type="file" id="imageFriend" accept="image/gif,image/jpeg,image/png,image/webp"></label>
+<label>Ou link da imagem<input type="url" id="urlFriend" placeholder="https://"></label>
+<p id="friendError" role="alert" aria-live="assertive"></p>
+<button type="button" id="confirmFriend">Adicionar</button>
+<button type="button" id="cancelFriend">Cancelar</button>
+</div>
+</dialog>
+<dialog id="removeDialog" aria-labelledby="removeTitle" aria-describedby="removeQuestion">
+<h2 id="removeTitle">Remover amigo</h2>
+<p id="removeQuestion"></p>
+<button type="button" id="keepFriend" autofocus>Cancelar</button>
+<button type="button" id="removeFriend">Remover</button></dialog>
+  <div class="friends-gallery" id="friendsGallery"><div class="friends-ornaments" aria-hidden="true"><i class="friend-gold-line"></i><i class="friend-gold-line"></i><i class="friend-gold-line"></i><span class="friend-spark" style="--x:89%;--y:52%;--size:16px;--dur:3.98s;--delay:-1.41s">✦</span><span class="friend-spark" style="--x:51%;--y:24%;--size:13px;--dur:3.04s;--delay:-2.37s">✦</span><span class="friend-spark" style="--x:35%;--y:51%;--size:14px;--dur:2.77s;--delay:-0.84s">✦</span><span class="friend-spark" style="--x:21%;--y:70%;--size:10px;--dur:2.68s;--delay:-0.20s">✦</span><span class="friend-spark" style="--x:15%;--y:93%;--size:14px;--dur:1.97s;--delay:-2.77s">✦</span><span class="friend-spark" style="--x:56%;--y:94%;--size:13px;--dur:2.62s;--delay:-1.33s">✦</span><span class="friend-spark" style="--x:34%;--y:6%;--size:11px;--dur:2.08s;--delay:-1.96s">✦</span><span class="friend-spark" style="--x:24%;--y:76%;--size:14px;--dur:2.70s;--delay:-1.57s">✦</span><span class="friend-spark" style="--x:49%;--y:71%;--size:11px;--dur:2.06s;--delay:-3.36s">✦</span><span class="friend-spark" style="--x:25%;--y:90%;--size:13px;--dur:2.42s;--delay:-2.80s">✦</span><span class="friend-spark" style="--x:8%;--y:22%;--size:16px;--dur:2.70s;--delay:-3.07s">✦</span><span class="friend-spark" style="--x:75%;--y:48%;--size:9px;--dur:2.48s;--delay:-0.73s">✦</span><span class="friend-spark" style="--x:18%;--y:82%;--size:10px;--dur:3.46s;--delay:-2.62s">✦</span><span class="friend-spark" style="--x:63%;--y:79%;--size:10px;--dur:3.79s;--delay:-2.77s">✦</span><span class="friend-spark" style="--x:60%;--y:48%;--size:16px;--dur:2.63s;--delay:-0.82s">✦</span><span class="friend-spark" style="--x:74%;--y:13%;--size:12px;--dur:2.55s;--delay:-0.51s">✦</span><span class="friend-spark" style="--x:91%;--y:54%;--size:9px;--dur:2.66s;--delay:-1.10s">✦</span><span class="friend-spark" style="--x:96%;--y:53%;--size:11px;--dur:2.29s;--delay:-2.59s">✦</span><span class="friend-spark" style="--x:3%;--y:15%;--size:9px;--dur:2.74s;--delay:-3.05s">✦</span><span class="friend-spark" style="--x:69%;--y:37%;--size:9px;--dur:3.30s;--delay:-2.00s">✦</span><span class="friend-spark" style="--x:30%;--y:85%;--size:15px;--dur:3.09s;--delay:-2.11s">✦</span><span class="friend-spark" style="--x:84%;--y:38%;--size:15px;--dur:2.17s;--delay:-1.02s">✦</span><span class="friend-spark" style="--x:60%;--y:32%;--size:16px;--dur:3.06s;--delay:-0.92s">✦</span><span class="friend-spark" style="--x:15%;--y:49%;--size:16px;--dur:3.97s;--delay:-2.59s">✦</span><span class="friend-spark" style="--x:81%;--y:22%;--size:13px;--dur:1.91s;--delay:-1.32s">✦</span><span class="friend-spark" style="--x:29%;--y:31%;--size:12px;--dur:2.08s;--delay:-2.83s">✦</span><span class="friend-spark" style="--x:73%;--y:22%;--size:13px;--dur:3.81s;--delay:-0.79s">✦</span><span class="friend-spark" style="--x:7%;--y:11%;--size:13px;--dur:3.57s;--delay:-3.99s">✦</span><span class="friend-floating-heart" style="--x:8%;--y:17%;--size:28px;--delay:-0s"></span><span class="friend-floating-heart" style="--x:88%;--y:12%;--size:25px;--delay:-1.4s"></span><span class="friend-floating-heart" style="--x:17%;--y:70%;--size:25px;--delay:-2.1s"></span><span class="friend-floating-heart" style="--x:77%;--y:63%;--size:29px;--delay:-0.7s"></span><span class="friend-floating-heart" style="--x:49%;--y:88%;--size:26px;--delay:-2.9s"></span><span class="friend-floating-heart" style="--x:92%;--y:83%;--size:21px;--delay:-3.8s"></span></div><div class="friends-grid" id="friendsTrack"><button type="button" class="friend-card" id="newFriend" title="Adicionar amigo" aria-label="Adicionar amigo"><svg aria-hidden="true" viewBox="0 0 64 64" width="64" height="64"><path d="M32 9V55M9 32H55" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div><p id="friendStatus" role="status" hidden></p><div class="empty" id="friendsEmpty" hidden>Ainda sem amigos adicionados.</div></div>
 </section>
       </div>
       <footer class="player-bar" aria-label="Leitor de música">
@@ -558,7 +595,7 @@ photoDialog.addEventListener('click',e=>{if(e.target===photoDialog)photoDialog.c
 photoDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')selectPhoto(photoIndex-1);if(e.key==='ArrowRight')selectPhoto(photoIndex+1)});
 /* A interface pública contém apenas controlos de visualização/reprodução.
    Dissuade cópias simples; não constitui proteção absoluta contra extração ou capturas. */
-document.addEventListener('contextmenu',e=>{e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(!e.target.closest?.('#friendEditor'))e.preventDefault()});
 document.addEventListener('dragstart',e=>{if(e.target.closest?.('img,video,audio'))e.preventDefault()});
 document.addEventListener('copy',e=>{if(e.target.closest?.('#workspace, #photoDialog'))e.preventDefault()});
 changeHero(0);scheduleHero();syncPlaying();
@@ -631,12 +668,146 @@ changeHero(0);scheduleHero();syncPlaying();
     const face=document.createElement('span');face.className='friend-face';const letter=document.createElement('span');letter.className='friend-letter';letter.textContent=f.name.trim().charAt(0).toUpperCase()||'♡';face.appendChild(letter);
     const photo=safePhoto(f.photo);if(photo){if(/^data:image\/gif;|\.gif(?:[?#]|$)/i.test(photo))card.classList.add('is-animated');const img=document.createElement('img');img.alt='';img.draggable=false;img.loading='lazy';img.src=photo;img.addEventListener('load',()=>letter.hidden=true);img.addEventListener('error',()=>{img.remove();letter.hidden=false;});face.appendChild(img);}
     const caption=document.createElement('span');caption.className='friend-caption';const name=document.createElement('span');name.className='friend-name';name.textContent=f.name;
-    const profile=document.createElement('span');profile.className='friend-profile-label';profile.textContent='XAT.ME';caption.append(name,profile);link.append(face,caption);card.append(link);track.appendChild(card);
+    const profile=document.createElement('span');profile.className='friend-profile-label';profile.textContent='XAT.ME';caption.append(name,profile);link.append(face,caption);const remove=document.createElement('button');
+    remove.type='button';remove.className='remove-one';remove.textContent='×';
+    remove.title='Remover '+f.name;remove.setAttribute('aria-label',remove.title);
+    remove.onclick=()=>askRemoval(f,card);
+    card.append(link,remove);track.insertBefore(card,document.getElementById('newFriend'));
   }
   friends.forEach(appendCard);
   function refreshCount(){count.textContent=friends.length+(friends.length===1?' amigo':' amigos');empty.hidden=friends.length>0;}
   refreshCount();
-
+/*owner-start*/
+  const by=id=>document.getElementById(id);
+  const modal=by('friendEditor'), form=by('addForm'), save=by('confirmFriend');
+  const message=t=>{const status=by('friendStatus');status.textContent=t;status.hidden=!t};
+  const key=data.dataset.list;
+  let db,working=false;
+  function showForm(){
+    if(working)return;
+    for(const id of ['displayFriend','profileFriend','urlFriend','imageFriend'])by(id).value='';by('friendError').textContent='';modal.showModal();by('profileFriend').focus();
+  }
+  by('newFriend').onclick=showForm;
+  by('cancelFriend').onclick=()=>modal.close();
+  modal.oncancel=e=>{if(working)e.preventDefault()};
+  function check(name,raw){
+    name=name.trim();
+    raw=raw.trim()||name;
+    const m=raw.replace(/^@/,'').match(/^(?:(?:https?:\/\/)?(?:www\.)?xat\.me\/)?([a-z0-9_]{1,64})\/?(?:[?#].*)?$/i);
+    if(!m)throw Error('Indica o nome de registo sem espaços, o ID numérico ou o link do xat.me.');
+    if(!name||name===raw)name=m[1];
+    const ref=m[1],numeric=/^\d+$/.test(ref);
+    if(numeric&&!validId(ref))throw Error('Verifica o ID do xat.');
+    if(friends.some(f=>[f.id,f.username].some(v=>String(v||'').toLowerCase()===ref.toLowerCase())))throw Error('Este amigo já está na lista.');
+    return {name,...(numeric?{id:ref}:{username:ref}),photo:''};
+  }
+  async function photo(){
+    const file=by('imageFriend').files[0],url=by('urlFriend').value.trim();
+    if(!file){
+      if(url&&(!/^https:\/\//i.test(url)||!safePhoto(url)))throw Error('Usa um link HTTPS válido para a fotografia.');
+      return url;
+    }
+    if(!/^image\/(png|jpeg|webp|gif)$/i.test(file.type))throw Error('Escolhe uma imagem JPG, PNG, GIF ou WebP.');
+    return new Promise((ok,fail)=>{
+      const r=new FileReader();r.onerror=()=>fail(Error('Não consegui ler a foto.'));
+      r.onload=()=>{const im=new Image();im.onload=()=>ok(r.result);im.onerror=()=>fail(Error('A imagem não abre. Escolhe outra.'));im.src=r.result};
+      r.readAsDataURL(file);
+    });
+  }
+  const add=by('newFriend'),removeBox=by('removeDialog');
+  let selected=null,ready=false,changes=[],revision=0;
+  const same=(a,b)=>Boolean((a.id&&a.id===b.id)||(a.username&&a.username.toLowerCase()===b.username?.toLowerCase()));
+  function askRemoval(f,card){
+    selected={f,card};
+    by('removeQuestion').textContent='Queres remover '+f.name+' da lista de amigos?';
+    removeBox.showModal();
+  }
+  by('keepFriend').onclick=()=>{selected=null;removeBox.close()};
+  removeBox.oncancel=()=>{selected=null};
+  by('removeFriend').onclick=()=>{
+    if(!selected)return;
+    const {f,card}=selected;selected=null;removeBox.close();
+    const i=friends.indexOf(f);if(i<0)return;
+    friends.splice(i,1);card.remove();refreshCount();storeFriend(f,true);
+  };
+  const warn=()=>message('A alteração só fica nesta sessão. O navegador não conseguiu guardar a lista.');
+  function saveList(){
+    if(!db){warn();return}
+    const n=++revision;
+    message('A guardar neste navegador…');
+    try{
+      const tx=db.transaction('entries','readwrite');
+      tx.oncomplete=()=>{if(n===revision)message('')};
+      tx.onabort=()=>{if(n===revision)warn()};
+      const os=tx.objectStore('entries');
+      os.put({list:friends},'silvinha-list');
+    }catch{warn()}
+  }
+  function storeFriend(f,remove=false){
+    if(!ready){changes.push({f,remove});message('A guardar neste navegador…');return}
+    saveList();
+  }
+  async function addFromButton(e){
+    e.preventDefault();if(working)return;
+    working=true;save.disabled=by('cancelFriend').disabled=true;
+    try{
+      const f=check(by('displayFriend').value,by('profileFriend').value);
+      by('friendError').textContent='';
+      save.textContent='A adicionar…';
+      let timer;
+      try{
+        f.photo=await Promise.race([photo(),new Promise((_,fail)=>{
+          timer=setTimeout(()=>fail(Error('A imagem demorou a abrir. Tenta outra ou deixa a fotografia em branco.')),10000)
+        })]);
+      }finally{clearTimeout(timer)}
+      appendCard(f);friends.push(f);refreshCount();
+      modal.close();
+      storeFriend(f);
+      if(add.scrollIntoView)add.scrollIntoView({block:'nearest'});
+    }catch(err){
+      by('friendError').textContent=err.message||'Verifica os dados e tenta de novo.';
+    }finally{
+      working=false;save.textContent='Adicionar';save.disabled=by('cancelFriend').disabled=false;
+    }
+  }
+  save.onclick=addFromButton;
+  form.onkeydown=e=>{
+    if(e.key==='Enter'&&!e.isComposing&&e.target.tagName==='INPUT'&&e.target.type!=='file')addFromButton(e);
+  };
+  function loadList(records){
+    if(ready)return;
+    const snapshot=records.find(r=>Array.isArray(r.list));
+    const merged=[];
+    function include(f){
+      if(f&&typeof f.name==='string'&&(validId(f.id)||validUser(f.username))&&!merged.some(x=>same(x,f)))merged.push(f);
+    }
+    (snapshot?snapshot.list:[...JSON.parse(data.textContent),...records]).forEach(include);
+    for(const {f,remove} of changes){
+      const i=merged.findIndex(x=>same(x,f));
+      if(remove){if(i>=0)merged.splice(i,1)}else include(f);
+    }
+    ready=true;friends=merged;
+    track.replaceChildren(add);friends.forEach(appendCard);refreshCount();
+    if(changes.length)saveList();
+    changes=[];
+  }
+  function fallback(){if(!ready){db=null;loadList([])}}
+  const slow=setTimeout(()=>{if(!ready&&changes.length)warn()},4000);
+  try{
+    const req=indexedDB.open('silvinha-'+key,1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('entries',{autoIncrement:true});
+    req.onerror=req.onblocked=fallback;
+    req.onsuccess=()=>{
+      if(ready){req.result.close();return}
+      db=req.result;
+      try{
+        const read=db.transaction('entries').objectStore('entries').getAll();
+        read.onerror=fallback;
+        read.onsuccess=()=>{clearTimeout(slow);loadList(read.result)};
+      }catch{fallback()}
+    };
+  }catch{fallback()}
+/*owner-end*/
 })();
 
 </script>
